@@ -91,8 +91,9 @@ This table stores data about all FKMTime devices that are connected to the syste
 - `hwVersion` - [HardwareVersion](#hardwareversion)
 - `firmwareVersion` - firmware version the device runs
 - `retiredAt` - set instead of deleting a device that has history, so its attempts keep their station
-- `customRoundId` - round the station takes attempts for instead of its room's groups, null while it follows its room
-- `customRoundSetAt`, `customRoundSetById` - when and by which [User](#user) the custom round was set
+- `customGroupId` - group the station runs instead of its room's groups, null while it follows its room
+- `customRoundId` - no longer used; a station still pointed at a round moves to that round's last group when FKMTime starts
+- `customRoundSetAt`, `customRoundSetById` - when and by which [User](#user) the custom group was set
 - `tutorialEndsAt` - while in the future, the station takes tutorial solves, which are never saved
 - `tutorialStartedById` - [User](#user) that started the tutorial
 - `roomId` - [Room](#room)

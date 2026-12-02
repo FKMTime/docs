@@ -17,7 +17,7 @@ But sometimes, you want for example Competition Volunteer to check-in competitor
 | **Staff** | View the panel, check in competitors and assign cards |
 | **Stage leader** | Staff, plus attendance and marking competitors as not coming, in the rooms they're given (see [Stage leaders and rooms](#stage-leaders-and-rooms)) |
 | **Organizer** | Stage leader, plus devices, setup (competition settings, users, unofficial events), adding persons and running groups |
-| **Delegate** | Organizer, plus incidents, scrambles, all results tools, tutorial mode and running a different round on a station |
+| **Delegate** | Organizer, plus incidents, scrambles, all results tools, tutorial mode and running a different group on a station |
 | **Admin** | Everything, including server logs, device logs and uploading firmware |
 
 You can't give anyone a role higher than your own: an organizer can't create delegates or admins.

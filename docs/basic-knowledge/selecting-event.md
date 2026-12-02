@@ -57,5 +57,5 @@ Each room card shows, besides the running group and its progress:
 
 - **Incidents** (delegates only) - the room's open incidents, each with **Resolve**
 - **Recent results** - the latest attempts of the round running in the room
-- stations of the room that run another round (**… is running …**), with **Back to the room's round** (delegates only)
+- stations of the room that run another group (**… is running …**), with **Back to the room's group** (delegates only)
 - what the group is waiting for: competitors still solving, incidents to resolve, extras to do, and who hasn't started yet, with **Not coming** for those who take attendance in the room. When the room moves on by itself, it also says when
