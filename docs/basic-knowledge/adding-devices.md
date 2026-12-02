@@ -45,6 +45,6 @@ Device actions:
 
 - **Edit device** - change name, room or type
 - **Start tutorial** (delegates, stations only) - the station takes practice solves that are never saved, so newcomers can try it. It ends by itself 15 minutes after the station was last used, or with **End tutorial**
-- **Run a different round…** (delegates, stations only) - the station takes attempts for another round than its room's groups, until you click **Back to the room's round**
+- **Run a different group…** (delegates, stations only) - the station runs another group than its room's, as if its room were running that group: it takes attempts for that group's round and marks attendance in that group, until you click **Back to the room's group**. Pick the event, round and group, and tick every station that should run it
 - **View logs** (admins) - live logs of the device
 - **Delete device** - a device that already recorded solves is retired instead, so its solves keep their station. Retired devices are listed under **Retired devices** and can be restored

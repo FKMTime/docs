@@ -78,7 +78,7 @@ The device stays signed in until you click **Log out** on its home page, until i
 
 The home page, **Scramble sets**, shows the device's room in the header. Pick the event at the top; events and rounds running in the room are marked with a dot. When an event has more than one round, pick the round next to its name. Until you pick something, the device shows the round running in its room.
 
-Under the round name you can see whether it's running in the room: **In progress in this room · Group 1**, **Running at** a station (when a delegate used **Run a different round…** on a station of this room, see [Managing devices](../basic-knowledge/adding-devices.md#managing-devices)), or **Not in progress in this room**.
+Under the round name you can see whether it's running in the room: **In progress in this room · Group 1**, **Running at** a station (when a delegate used **Run a different group…** on a station of this room, see [Managing devices](../basic-knowledge/adding-devices.md#managing-devices)), or **Not in progress in this room**.
 
 ![Scrambling device home page](../assets/scrambles-device-home.png)
 
