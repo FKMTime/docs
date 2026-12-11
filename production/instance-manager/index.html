@@ -5,8 +5,8 @@
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">FKMTime Instance Manager (FIM) | FKMTime</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" property="og:type" content="website"><meta data-rh="true" property="og:url" content="https://docs.fkmtime.com"><meta data-rh="true" property="og:image" content="https://docs.fkmtime.com/img/social-card.png"><meta data-rh="true" property="og:image:width" content="1200"><meta data-rh="true" property="og:image:height" content="630"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:description" content="Open-source documentation for FKMTime — run speedcubing competitions without scorecards. Setup guides, firmware flashing and debugging."><meta data-rh="true" name="twitter:image" content="https://docs.fkmtime.com/img/social-card.png"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="description" content="FIM is a small web app for managing"><meta data-rh="true" property="og:description" content="FIM is a small web app for managing"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.fkmtime.com/production/instance-manager"><link data-rh="true" rel="alternate" href="https://docs.fkmtime.com/production/instance-manager" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.fkmtime.com/production/instance-manager" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Production","item":"https://docs.fkmtime.com/category/production"},{"@type":"ListItem","position":2,"name":"FKMTime Instance Manager (FIM)","item":"https://docs.fkmtime.com/production/instance-manager"}]}</script><meta property="og:title" content="FKMTime Documentation — Scorecard-free Speedcubing System">
 <meta name="twitter:title" content="FKMTime Documentation — Scorecard-free Speedcubing System"><link rel="stylesheet" href="/assets/css/styles.9626731d.css">
-<script src="/assets/js/runtime~main.02d26d97.js" defer="defer"></script>
-<script src="/assets/js/main.b1c7aee8.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.7aee3075.js" defer="defer"></script>
+<script src="/assets/js/main.cc082b6b.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -45,19 +45,62 @@ That is what <code>FIM_DATA_DIR</code> does.</p></div></div>
 <li class="">Pick a <strong>Template</strong> — <code>prod</code> for a real competition, <code>dev</code> for a demo
 instance that signs in against the dummy WCA services — enter a <strong>Name</strong>
 and click <strong>Create</strong>.</li>
-<li class="">Open the <strong>Env</strong> tab and fill in the environment variables (see
+<li class="">Open the <strong>Env</strong> tab and fill in <code>TOKEN</code>, <code>WCA_CLIENT_ID</code> and
+<code>WCA_CLIENT_SECRET</code> (see
 <a class="" href="/production/setup-for-production#environment-variables">Setup for production</a>),
-then click <strong>Save</strong>.</li>
+then click <strong>Save</strong>. FIM fills in a random <code>SECRET</code> when it creates the
+instance, so leave it as it is.</li>
 <li class="">Back in the <strong>Control</strong> tab, click <strong>Start</strong> next to the instance.</li>
 </ol>
-<p>The instance&#x27;s logs are available in the panel, see
+<p>Each instance is a folder in <code>instances/&lt;name&gt;</code> inside FIM&#x27;s data directory.
+That is the <code>fim</code> folder itself when FIM runs natively, and <code>FIM_DATA_DIR</code>
+when it runs in Docker. The folder holds the instance&#x27;s <code>.env</code>,
+<code>docker-compose.yml</code>, database (<code>db</code>) and logs (<code>logs</code>).</p>
+<h2 class="anchor anchorTargetStickyNavbar_UXZL" id="managing-instances">Managing instances<a href="#managing-instances" class="hash-link" aria-label="Direct link to Managing instances" title="Direct link to Managing instances" translate="no">​</a></h2>
+<p>Only one instance runs at a time, because each one serves the panel on
+port 80. The active instance (its status reads <strong>Running · active</strong> or
+<strong>Stopped · active</strong>) has a <strong>Start</strong> or <strong>Stop</strong> button. Other instances
+have <strong>Switch</strong>, which stops the active instance and starts the one you
+clicked.</p>
+<p>The <strong>More</strong> menu next to an instance has:</p>
+<ul>
+<li class=""><strong>Pull images</strong>: downloads the newest FKMTime images. Choose <strong>Pull only</strong>,
+or <strong>Pull &amp; Start</strong> to start the instance right after.</li>
+<li class=""><strong>Clear data</strong> (active instance only): runs
+<code>docker compose down --volumes</code> and deletes the instance&#x27;s database and
+logs, so the next start is a fresh competition. Type <code>DELETE</code> to confirm.</li>
+<li class=""><strong>Backup</strong>: downloads the whole instance folder as a <code>.tar.gz</code> file. A
+running instance is stopped while the archive is made and started again
+after.</li>
+<li class=""><strong>View logs</strong> (running instances only): live <code>docker compose</code> logs.</li>
+</ul>
+<p><strong>Delete</strong> removes the instance and its folder.</p>
+<p>The <strong>Env</strong> and <strong>Compose</strong> tabs edit the <code>.env</code> and <code>docker-compose.yml</code> of
+the active instance. Saving restarts the instance if it is running. The
+<strong>Terminal</strong> pane at the bottom shows the output of the <code>docker compose</code>
+commands FIM runs. Change the FIM login under <strong>Account</strong>.</p>
+<p>The instance&#x27;s logs are also available in the panel, see
 <a class="" href="/production/accessing-logs">Accessing logs</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_UXZL" id="wi-fi-on-openwrt">Wi-Fi on OpenWRT<a href="#wi-fi-on-openwrt" class="hash-link" aria-label="Direct link to Wi-Fi on OpenWRT" title="Direct link to Wi-Fi on OpenWRT" translate="no">​</a></h2>
 <p>On OpenWRT, the <strong>WiFi</strong> tab sets the <strong>Hotspot</strong> that FKMTime devices
-connect to and the <strong>Uplink</strong> network that gives the router internet access.
-You can also set a <strong>Backup uplink</strong>, such as a phone hotspot: when the
-uplink has had no internet for a minute, FIM switches to the backup, and
-switches back once the uplink works again.</p>
+connect to and the <strong>Uplink</strong> network that gives the router internet access.</p>
+<h3 class="anchor anchorTargetStickyNavbar_UXZL" id="backup-uplink">Backup uplink<a href="#backup-uplink" class="hash-link" aria-label="Direct link to Backup uplink" title="Direct link to Backup uplink" translate="no">​</a></h3>
+<p>You can also set a <strong>Backup uplink</strong>, such as a phone hotspot. FIM counts
+the uplink as working while it has an address and can reach the internet,
+so a venue network that connects but only shows a login page counts as
+down. When the uplink has not worked for a minute, FIM switches to the
+backup; only the uplink radio restarts, so the hotspot and the instance
+stay up. While on the backup, FIM looks for the uplink every 5 minutes and
+switches back once it is in range. An <strong>IN USE</strong> pill marks the network
+in use.</p>
+<div class="theme-admonition theme-admonition-note admonition_ro8r alert alert--secondary"><div class="admonitionHeading_qAQh"><span class="admonitionIcon_QoUJ"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>note</div><div class="admonitionContent_Dh5g"><p>The Raspberry Pi&#x27;s built-in Wi-Fi does not support WPA3, so on a Pi the
+backup network must accept WPA2.</p></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_UXZL" id="wi-fi-stats">Wi-Fi stats<a href="#wi-fi-stats" class="hash-link" aria-label="Direct link to Wi-Fi stats" title="Direct link to Wi-Fi stats" translate="no">​</a></h3>
+<p>While an instance is running, FIM records the hotspot&#x27;s Wi-Fi stats once a
+minute: signal and traffic per station, channel load and DHCP leases. They
+are saved to the instance&#x27;s <code>logs/wifi-YYYY-MM-DD_HH.log.gz</code> (UTC hour);
+read them with <code>zcat</code>. Use them to find out why stations dropped off the
+Wi-Fi. FIM deletes files older than 30 days.</p>
 <h2 class="anchor anchorTargetStickyNavbar_UXZL" id="ble-and-mdns-on-docker-desktop-macos--windows">BLE and mDNS on Docker Desktop (macOS / Windows)<a href="#ble-and-mdns-on-docker-desktop-macos--windows" class="hash-link" aria-label="Direct link to BLE and mDNS on Docker Desktop (macOS / Windows)" title="Direct link to BLE and mDNS on Docker Desktop (macOS / Windows)" translate="no">​</a></h2>
 <p>On macOS and Windows, Docker Desktop runs containers inside a Linux VM,
 so containers do not have direct access to the host&#x27;s Bluetooth or mDNS
@@ -101,6 +144,6 @@ Windows x64) from the
 <li class="">Keep it running while your FKMTime instance is up. Start your
 instance the usual way (e.g. <code>docker compose up</code>); micro-connector
 will detect the adapter on its own.</li>
-</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_TieQ"><a href="https://github.com/FKMTime/docs/tree/main/docs/docs/production/instance-manager.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_In_e" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_l0L_"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/production/setup-for-production"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Setup for production</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/production/accessing-logs"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Accessing logs</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_dXdN thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#running-natively" class="table-of-contents__link toc-highlight">Running natively</a></li><li><a href="#running-in-docker" class="table-of-contents__link toc-highlight">Running in Docker</a></li><li><a href="#creating-an-instance" class="table-of-contents__link toc-highlight">Creating an instance</a></li><li><a href="#wi-fi-on-openwrt" class="table-of-contents__link toc-highlight">Wi-Fi on OpenWRT</a></li><li><a href="#ble-and-mdns-on-docker-desktop-macos--windows" class="table-of-contents__link toc-highlight">BLE and mDNS on Docker Desktop (macOS / Windows)</a><ul><li><a href="#with-fim-easiest" class="table-of-contents__link toc-highlight">With FIM (easiest)</a></li><li><a href="#without-fim-manual" class="table-of-contents__link toc-highlight">Without FIM (manual)</a></li></ul></li></ul></div></div></div></div></main></div></div></div></div>
+</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_TieQ"><a href="https://github.com/FKMTime/docs/tree/main/docs/docs/production/instance-manager.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_In_e" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_l0L_"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/production/setup-for-production"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Setup for production</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/production/accessing-logs"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Accessing logs</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_dXdN thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#running-natively" class="table-of-contents__link toc-highlight">Running natively</a></li><li><a href="#running-in-docker" class="table-of-contents__link toc-highlight">Running in Docker</a></li><li><a href="#creating-an-instance" class="table-of-contents__link toc-highlight">Creating an instance</a></li><li><a href="#managing-instances" class="table-of-contents__link toc-highlight">Managing instances</a></li><li><a href="#wi-fi-on-openwrt" class="table-of-contents__link toc-highlight">Wi-Fi on OpenWRT</a><ul><li><a href="#backup-uplink" class="table-of-contents__link toc-highlight">Backup uplink</a></li><li><a href="#wi-fi-stats" class="table-of-contents__link toc-highlight">Wi-Fi stats</a></li></ul></li><li><a href="#ble-and-mdns-on-docker-desktop-macos--windows" class="table-of-contents__link toc-highlight">BLE and mDNS on Docker Desktop (macOS / Windows)</a><ul><li><a href="#with-fim-easiest" class="table-of-contents__link toc-highlight">With FIM (easiest)</a></li><li><a href="#without-fim-manual" class="table-of-contents__link toc-highlight">Without FIM (manual)</a></li></ul></li></ul></div></div></div></div></main></div></div></div></div>
 </body>
 </html>
