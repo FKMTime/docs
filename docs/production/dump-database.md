@@ -17,4 +17,9 @@ docker compose exec -T database pg_dump -d fkm_time > dump.sql
 
 This command will dump the database to the `dump.sql` file on the host machine.
 
+With [FIM](./instance-manager), the instance's `docker-compose.yml` is in
+`instances/<name>` inside FIM's data directory. You can also click
+**Backup** in the instance's **More** menu to download the whole instance
+folder, database and logs included.
+
 You can read about importing the database into development environment in the [Importing database dump](/development/importing-database-dump) section.
