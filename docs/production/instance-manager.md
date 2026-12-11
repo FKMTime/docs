@@ -66,21 +66,76 @@ docker run -d \
 2. Pick a **Template** — `prod` for a real competition, `dev` for a demo
    instance that signs in against the dummy WCA services — enter a **Name**
    and click **Create**.
-3. Open the **Env** tab and fill in the environment variables (see
+3. Open the **Env** tab and fill in `TOKEN`, `WCA_CLIENT_ID` and
+   `WCA_CLIENT_SECRET` (see
    [Setup for production](./setup-for-production#environment-variables)),
-   then click **Save**.
+   then click **Save**. FIM fills in a random `SECRET` when it creates the
+   instance, so leave it as it is.
 4. Back in the **Control** tab, click **Start** next to the instance.
 
-The instance's logs are available in the panel, see
+Each instance is a folder in `instances/<name>` inside FIM's data directory.
+That is the `fim` folder itself when FIM runs natively, and `FIM_DATA_DIR`
+when it runs in Docker. The folder holds the instance's `.env`,
+`docker-compose.yml`, database (`db`) and logs (`logs`).
+
+## Managing instances
+
+Only one instance runs at a time, because each one serves the panel on
+port 80. The active instance (its status reads **Running · active** or
+**Stopped · active**) has a **Start** or **Stop** button. Other instances
+have **Switch**, which stops the active instance and starts the one you
+clicked.
+
+The **More** menu next to an instance has:
+
+- **Pull images**: downloads the newest FKMTime images. Choose **Pull only**,
+  or **Pull & Start** to start the instance right after.
+- **Clear data** (active instance only): runs
+  `docker compose down --volumes` and deletes the instance's database and
+  logs, so the next start is a fresh competition. Type `DELETE` to confirm.
+- **Backup**: downloads the whole instance folder as a `.tar.gz` file. A
+  running instance is stopped while the archive is made and started again
+  after.
+- **View logs** (running instances only): live `docker compose` logs.
+
+**Delete** removes the instance and its folder.
+
+The **Env** and **Compose** tabs edit the `.env` and `docker-compose.yml` of
+the active instance. Saving restarts the instance if it is running. The
+**Terminal** pane at the bottom shows the output of the `docker compose`
+commands FIM runs. Change the FIM login under **Account**.
+
+The instance's logs are also available in the panel, see
 [Accessing logs](./accessing-logs).
 
 ## Wi-Fi on OpenWRT
 
 On OpenWRT, the **WiFi** tab sets the **Hotspot** that FKMTime devices
 connect to and the **Uplink** network that gives the router internet access.
-You can also set a **Backup uplink**, such as a phone hotspot: when the
-uplink has had no internet for a minute, FIM switches to the backup, and
-switches back once the uplink works again.
+
+### Backup uplink
+
+You can also set a **Backup uplink**, such as a phone hotspot. FIM counts
+the uplink as working while it has an address and can reach the internet,
+so a venue network that connects but only shows a login page counts as
+down. When the uplink has not worked for a minute, FIM switches to the
+backup; only the uplink radio restarts, so the hotspot and the instance
+stay up. While on the backup, FIM looks for the uplink every 5 minutes and
+switches back once it is in range. An **IN USE** pill marks the network
+in use.
+
+:::note
+The Raspberry Pi's built-in Wi-Fi does not support WPA3, so on a Pi the
+backup network must accept WPA2.
+:::
+
+### Wi-Fi stats
+
+While an instance is running, FIM records the hotspot's Wi-Fi stats once a
+minute: signal and traffic per station, channel load and DHCP leases. They
+are saved to the instance's `logs/wifi-YYYY-MM-DD_HH.log.gz` (UTC hour);
+read them with `zcat`. Use them to find out why stations dropped off the
+Wi-Fi. FIM deletes files older than 30 days.
 
 ## BLE and mDNS on Docker Desktop (macOS / Windows)
 
