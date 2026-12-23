@@ -148,7 +148,6 @@ This table stores data about competitors and staff members. Most data are insert
 - `countryIso2` - country ISO2 code
 - `gender` - gender
 - `canCompete` - boolean, if the person can compete
-- `birthdate` - date of birth, null for all persons except newcomers
 - `checkedInAt` - date of check-in
 - `cardId` - assigned card ID
 
