@@ -40,6 +40,8 @@ If you didn't assign cards to the competitors before the competition, search for
 
 If you are checking in a newcomer, you have to check that their data matches their document (passport, driver's license, etc.). FKMTime shows the **Newcomer checks** list: name, date of birth, that they are a newcomer, and citizenship. You have to tick every check before you can check them in.
 
+FKMTime does not store dates of birth. Check the date on the document against the printed competitor list, so have the list at the check-in desk.
+
 ![Checking in a newcomer without a card](../assets/check-in-newcomer.png)
 
 After each check-in you can undo it, and the most recent check-ins are listed under **Just checked in**.
